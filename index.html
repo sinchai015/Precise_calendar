@@ -1,142 +1,257 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ปฏิทินแนวนอน ปี 2570 (2027) - PRECISE PDEM</title>
+  <!-- Google Fonts with graceful Thai system fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* =============================================
+       Design Tokens: Light & Dark Mode
+       ============================================= */
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #334155;
+      --text-subtle: #475569;
+      --text-hint: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand: #0284c7;
+      --brand-hover: #0369a1;
+      --brand-soft: #e0f2fe;
+      --accent-green: #16a34a;
+
+      --weekend: #dc2626;
+      --holiday-bg: #fde047;
+      --holiday-text: #1e293b;
+      --holiday-border: #eab308;
+      --payday-bg: #84cc16;
+      --payday-text: #0f172a;
+      --special-bg: #f97316;
+      --special-text: #ffffff;
+      --leave-bg: #6366f1;
+      --leave-ring: #4338ca;
+      --leave-text: #ffffff;
+      --leave-note: #4338ca;
+      --remain-ok: #059669;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --toast-bg: #0f172a;
+      --toast-text: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-elevated: #1b2640;
+      --text: #f1f5f9;
+      --text-strong: #ffffff;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --text-hint: #94a3b8;
+      --border: #24324f;
+      --border-strong: #33456b;
+
+      --brand: #38bdf8;
+      --brand-hover: #0284c7;
+      --brand-soft: #0c2f4a;
+      --accent-green: #4ade80;
+
+      --weekend: #f87171;
+      --holiday-bg: #eab308;
+      --holiday-text: #0f172a;
+      --holiday-border: #facc15;
+      --payday-bg: #65a30d;
+      --payday-text: #f8fafc;
+      --special-bg: #ea580c;
+      --special-text: #ffffff;
+      --leave-bg: #818cf8;
+      --leave-ring: #a5b4fc;
+      --leave-text: #0f172a;
+      --leave-note: #a5b4fc;
+      --remain-ok: #4ade80;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --toast-bg: #f8fafc;
+      --toast-text: #0f172a;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Noto Sans Thai', sans-serif;
-      background-color: #eef2f6;
-      color: #1e293b;
-      padding: 20px;
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* =============================================
+       Top Action Toolbar
+       ============================================= */
     .toolbar {
-      width: 297mm;
-      max-width: 100%;
+      width: 100%;
+      max-width: 297mm;
       margin-bottom: 12px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      background: #ffffff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      gap: 10px;
+      background: var(--surface);
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
       font-size: 13px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .toolbar-info {
-      color: #475569;
+      color: var(--text-subtle);
+      line-height: 1.4;
+    }
+
+    .toolbar-info strong,
+    .toolbar-info b {
+      color: var(--text-strong);
     }
 
     .toolbar-actions {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
 
     .btn {
-      padding: 6px 14px;
-      border-radius: 6px;
-      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
       cursor: pointer;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      transition: background 0.2s;
+      touch-action: manipulation;
+      transition: background-color 0.2s ease, transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
     }
 
     .btn-primary {
       background: #0284c7;
-      color: white;
+      color: #ffffff;
     }
+
     .btn-primary:hover {
       background: #0369a1;
     }
 
     .btn-outline {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
-    .btn-outline:hover {
-      background: #e2e8f0;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
     }
 
-    /* A4 Landscape Canvas */
+    .btn-outline:hover {
+      filter: brightness(0.95);
+    }
+
+    /* =============================================
+       Responsive A4 Landscape Sheet
+       ============================================= */
     .page {
-      width: 297mm;
-      min-height: 210mm;
-      background: #ffffff;
-      padding: 10mm 12mm;
-      border-radius: 4px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      width: 100%;
+      max-width: 297mm;
+      background: var(--surface);
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     /* Compact Landscape Header */
     .header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #0284c7;
+      gap: 12px 16px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--brand);
     }
 
     .header-brand {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-width: 250px;
+      min-width: 220px;
     }
 
     .brand-title {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
-      color: #0284c7;
-      line-height: 1.1;
-      letter-spacing: 0.5px;
+      color: var(--brand);
+      line-height: 1.15;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title span {
+      font-weight: 400;
+      font-size: 16px;
+      color: var(--text-subtle);
     }
 
     .brand-subtitle {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      color: #16a34a;
+      color: var(--accent-green);
       margin-top: 2px;
     }
 
     .brand-year {
-      font-size: 12px;
-      color: #64748b;
+      font-size: 11.5px;
+      color: var(--text-hint);
       margin-top: 2px;
     }
 
     .header-banner {
-      flex: 1;
+      flex: 1 1 320px;
       height: 58px;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-strong);
       background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 45%, #15803d 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .header-banner svg {
@@ -145,32 +260,84 @@
       display: block;
     }
 
-    /* 4x3 Month Grid */
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px 12px;
-      flex: 1;
+    /* Error notice (hidden unless runtime error occurs) */
+    .error-notice {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
     }
 
+    /* 4x3 Month Grid (adapts on smaller screens) */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .calendar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .page {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .calendar-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-banner {
+        flex-basis: 100%;
+        height: 54px;
+      }
+    }
+
+    /* Month Card */
     .month-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 6px 8px;
-      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      background: var(--surface);
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .month-header {
-      background: #0284c7;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
       color: #ffffff;
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 0;
-      border-radius: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
       margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    [data-theme="dark"] .month-header {
+      background: linear-gradient(135deg, #0369a1, #0c4a6e);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .month-header .month-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .weekdays {
@@ -179,109 +346,144 @@
       text-align: center;
       font-size: 9.5px;
       font-weight: 600;
-      color: #475569;
-      margin-bottom: 2px;
+      color: var(--text-subtle);
+      margin-bottom: 3px;
     }
 
-    .weekdays .sun, .weekdays .sat {
-      color: #dc2626;
+    .weekdays .sun,
+    .weekdays .sat {
+      color: var(--weekend);
     }
 
     .days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 1.5px;
+      gap: 2px;
       text-align: center;
       font-size: 10.5px;
     }
 
     .day {
-      height: 18px;
-      line-height: 18px;
+      height: 21px;
+      line-height: 21px;
       border-radius: 4px;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.1s, outline 0.1s;
+      touch-action: manipulation;
+      color: var(--text);
+      transition: transform 0.1s ease, background-color 0.15s ease, outline 0.1s ease;
     }
 
     .day:not(.empty):hover {
-      outline: 1.5px solid #6366f1;
+      outline: 1.5px solid var(--leave-bg);
       z-index: 1;
+    }
+
+    .day:not(.empty):focus-visible {
+      outline: 2px solid var(--brand);
+      z-index: 2;
+    }
+
+    .day:not(.empty):active {
+      transform: scale(0.92);
     }
 
     .day.empty {
       cursor: default;
     }
 
-    .day.sun, .day.sat {
-      color: #dc2626;
+    .day.sun,
+    .day.sat {
+      color: var(--weekend);
     }
 
-    /* Color Categories matching original 2570.jpg + Annual Leave */
+    /* Color categories matching original 2570.jpg + Annual Leave */
     .day.holiday {
-      background-color: #fde047;
-      color: #1e293b;
+      background-color: var(--holiday-bg);
+      color: var(--holiday-text);
       font-weight: 700;
     }
 
     .day.payday {
-      background-color: #84cc16;
-      color: #ffffff;
+      background-color: var(--payday-bg);
+      color: var(--payday-text);
       font-weight: 600;
     }
 
     .day.special {
-      background-color: #f97316;
-      color: #ffffff;
+      background-color: var(--special-bg);
+      color: var(--special-text);
       font-weight: 700;
     }
 
     .day.annual-leave {
-      background-color: #6366f1 !important;
-      color: #ffffff !important;
+      background-color: var(--leave-bg) !important;
+      color: var(--leave-text) !important;
       font-weight: 700;
-      box-shadow: inset 0 0 0 1px #4338ca;
+      box-shadow: inset 0 0 0 1.5px var(--leave-ring);
     }
 
+    /* Holiday detail section below each month */
     .holiday-details {
-      margin-top: 5px;
-      padding-top: 4px;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 8.5px;
-      line-height: 1.3;
-      color: #334155;
-      min-height: 36px;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 8.6px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      min-height: 40px;
+      flex: 1;
     }
 
     .holiday-item {
-      margin-bottom: 1px;
+      margin-bottom: 2px;
+      word-break: break-word;
     }
 
     .holiday-item b {
-      color: #0f172a;
+      color: var(--text-strong);
+    }
+
+    .holiday-item.payday-note {
+      color: var(--text-hint);
+      font-size: 8px;
+    }
+
+    .holiday-item.special-note b {
+      color: var(--special-bg);
     }
 
     .holiday-item.leave-note {
-      color: #4338ca;
+      color: var(--leave-note);
       font-weight: 600;
     }
 
-    /* Footer Legend */
+    .no-holiday {
+      color: var(--text-hint);
+      font-style: italic;
+    }
+
+    /* =============================================
+       Footer Legend & Summary Bar
+       ============================================= */
     .footer {
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px solid #cbd5e1;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-strong);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
-      color: #334155;
+      gap: 8px 14px;
+      font-size: 10.5px;
+      color: var(--text-muted);
     }
 
     .legend {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 8px 14px;
     }
 
     .legend-item {
@@ -291,77 +493,137 @@
     }
 
     .swatch {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 3px;
       display: inline-block;
+      flex-shrink: 0;
     }
 
-    .swatch.special { background: #f97316; }
-    .swatch.payday { background: #84cc16; }
-    .swatch.holiday { background: #fde047; border: 1px solid #eab308; }
-    .swatch.leave { background: #6366f1; }
+    .swatch.special { background: var(--special-bg); }
+    .swatch.payday { background: var(--payday-bg); }
+    .swatch.holiday { background: var(--holiday-bg); border: 1px solid var(--holiday-border); }
+    .swatch.leave { background: var(--leave-bg); }
 
     .summary {
       font-weight: 600;
       display: flex;
-      gap: 12px;
-      color: #0f172a;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      color: var(--text-strong);
     }
 
     .summary span b {
-      color: #0284c7;
+      color: var(--brand);
     }
 
     .summary span.leave-count b {
-      color: #4338ca;
+      color: var(--leave-note);
     }
 
     .summary span.leave-remain b {
-      color: #059669;
+      color: var(--remain-ok);
     }
 
     .summary span.leave-remain.empty b {
-      color: #dc2626;
+      color: var(--weekend);
     }
 
+    /* Toast Notification (replaces alert/confirm) */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #ffffff;
-      padding: 8px 18px;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 13px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      font-weight: 500;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 100;
     }
 
     .toast.show {
       opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* Print Setup for A4 Landscape */
+    /* =============================================
+       Print Setup: Force A4 Landscape & Light Mode
+       ============================================= */
     @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-elevated: #f1f5f9;
+        --text: #1e293b;
+        --text-strong: #0f172a;
+        --text-muted: #334155;
+        --text-subtle: #475569;
+        --text-hint: #64748b;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --brand: #0284c7;
+        --accent-green: #16a34a;
+        --weekend: #dc2626;
+        --holiday-bg: #fde047;
+        --holiday-text: #1e293b;
+        --holiday-border: #eab308;
+        --payday-bg: #84cc16;
+        --payday-text: #0f172a;
+        --special-bg: #f97316;
+        --special-text: #ffffff;
+        --leave-bg: #6366f1;
+        --leave-ring: #4338ca;
+        --leave-text: #ffffff;
+        --leave-note: #4338ca;
+        --remain-ok: #059669;
+      }
+
       body {
-        background: #ffffff;
+        background: #ffffff !important;
         padding: 0;
+        min-height: auto;
       }
-      .toolbar, .toast {
-        display: none;
+
+      .toolbar,
+      .toast,
+      .error-notice {
+        display: none !important;
       }
+
       .page {
         box-shadow: none;
+        border: none;
         border-radius: 0;
         width: 297mm;
+        max-width: none;
         height: 210mm;
         padding: 7mm 9mm;
       }
+
+      .calendar-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px 10px;
+      }
+
+      .day {
+        height: 17px;
+        line-height: 17px;
+      }
+
+      .holiday-details {
+        font-size: 7.8px;
+        min-height: 36px;
+      }
+
       @page {
         size: A4 landscape;
         margin: 0;
@@ -371,26 +633,37 @@
 </head>
 <body>
 
+  <!-- Top Controls Toolbar -->
   <div class="toolbar">
     <div class="toolbar-info">
-      <strong>วิธีใช้งาน:</strong> คลิกที่วันที่บนปฏิทินเพื่อเพิ่ม/ลบ <b>วันหยุดพักผ่อนประจำปี</b> (สีม่วง) ระบบจะบันทึกและนับจำนวนวันให้อัตโนมัติ
+      <strong>วิธีใช้งาน:</strong> คลิกวันที่บนปฏิทินเพื่อเพิ่ม/ลบ <b>วันหยุดพักผ่อนประจำปี</b> (สีม่วง สูงสุด 10 วัน)
     </div>
     <div class="toolbar-actions">
-      <button class="btn btn-outline" onclick="clearLeaves()">ล้างวันลาพักร้อน</button>
-      <button class="btn btn-primary" onclick="window.print()">พิมพ์ / บันทึก PDF (แนวนอน)</button>
+      <button class="btn btn-outline" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="สลับโหมดมืด/สว่าง">
+        🌙 โหมดมืด
+      </button>
+      <button class="btn btn-outline" type="button" onclick="copyLeaveSummary()">
+        คัดลอกสรุปวันลา
+      </button>
+      <button class="btn btn-outline" type="button" onclick="clearLeaves()">
+        ล้างวันลาพักร้อน
+      </button>
+      <button class="btn btn-primary" type="button" onclick="window.print()">
+        พิมพ์ / บันทึก PDF (แนวนอน)
+      </button>
     </div>
   </div>
 
+  <!-- Printable A4 Landscape Page -->
   <div class="page">
-    <!-- Compact Header -->
+    <!-- Compact Header with Embedded SVG Banner -->
     <div class="header">
       <div class="header-brand">
-        <div class="brand-title">PRECISE <span style="font-weight:400;font-size:18px;color:#475569;">| PDEM</span></div>
+        <div class="brand-title">PRECISE <span>| PDEM</span></div>
         <div class="brand-subtitle">Calendar 2027 / 2570 (แนวนอน)</div>
         <div class="brand-year">แผนวันหยุดตามประเพณี วันจ่ายค่าจ้าง และวันหยุดพักผ่อนประจำปี</div>
       </div>
-      <div class="header-banner">
-        <!-- Embedded SVG Banner so it always renders sharply without external file dependency -->
+      <div class="header-banner" aria-label="แบนเนอร์ PRECISE Bamboo & Green Energy">
         <svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -400,28 +673,28 @@
             </linearGradient>
             <linearGradient id="hillGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#22c55e" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#14532d" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#14532d" stop-opacity="0.92" />
             </linearGradient>
             <linearGradient id="hillGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#84cc16" stop-opacity="0.6" />
-              <stop offset="100%" stop-color="#15803d" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#15803d" stop-opacity="0.96" />
             </linearGradient>
           </defs>
           <rect width="600" height="90" fill="url(#skyGrad)" />
-          <!-- Stylized Bamboo Forest & Hills -->
+          <!-- Stylized Bamboo Forest Hills -->
           <path d="M0 90 L0 58 Q120 25 250 55 T500 40 T600 50 L600 90 Z" fill="url(#hillGrad1)" />
           <path d="M0 90 L0 68 Q180 42 320 70 T600 58 L600 90 Z" fill="url(#hillGrad2)" />
           <!-- River Curve -->
           <path d="M180 90 Q240 62 320 65 T470 90 Z" fill="#38bdf8" fill-opacity="0.35" />
-          <!-- Minimal Bamboo Stalks on the Right -->
-          <g stroke="#bef264" stroke-width="2" stroke-opacity="0.55">
+          <!-- Minimal Bamboo Stalks -->
+          <g stroke="#bef264" stroke-width="2" stroke-opacity="0.58">
             <line x1="510" y1="90" x2="515" y2="15" />
             <line x1="528" y1="90" x2="522" y2="25" />
             <line x1="548" y1="90" x2="554" y2="10" />
             <line x1="566" y1="90" x2="560" y2="30" />
           </g>
-          <!-- Banner Text -->
-          <text x="24" y="38" fill="#ffffff" font-family="'Noto Sans Thai', sans-serif" font-size="16" font-weight="700" letter-spacing="0.5">
+          <!-- Banner Title & Subtitle -->
+          <text x="24" y="38" fill="#ffffff" font-family="'Noto Sans Thai', sans-serif" font-size="16" font-weight="700" letter-spacing="0.4">
             PRECISE • Bamboo Micropropagation &amp; Green Energy
           </text>
           <text x="24" y="59" fill="#e0f2fe" font-family="'Noto Sans Thai', sans-serif" font-size="11" font-weight="400">
@@ -431,13 +704,15 @@
       </div>
     </div>
 
-    <!-- 12 Months Grid -->
+    <div id="errorNotice" class="error-notice" role="alert"></div>
+
+    <!-- 12 Months Grid (rendered dynamically by JavaScript) -->
     <div class="calendar-grid" id="calendarGrid"></div>
 
     <!-- Footer Legend & Summary -->
     <div class="footer">
       <div class="legend">
-        <div class="legend-item"><span class="swatch special"></span> Precise Day/พิเศษ</div>
+        <div class="legend-item"><span class="swatch special"></span> วันพรีไซซเดย์ (Precise Day)</div>
         <div class="legend-item"><span class="swatch payday"></span> วันจ่ายค่าจ้าง</div>
         <div class="legend-item"><span class="swatch holiday"></span> วันหยุดตามประเพณี</div>
         <div class="legend-item"><span class="swatch leave"></span> วันหยุดพักผ่อนประจำปี (ของฉัน)</div>
@@ -453,100 +728,188 @@
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- Toast feedback message -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const year = 2027;
-    const MAX_ANNUAL_LEAVE = 10;
+    // =============================================
+    // Safe Storage Helper (prevents crashes inside sandboxed iframes)
+    // =============================================
+    const memoryFallback = {};
 
+    function safeGetItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (err) {
+        return Object.prototype.hasOwnProperty.call(memoryFallback, key)
+          ? memoryFallback[key]
+          : null;
+      }
+    }
+
+    function safeSetItem(key, value) {
+      memoryFallback[key] = String(value);
+      try {
+        window.localStorage.setItem(key, String(value));
+      } catch (err) {
+        // Ignore storage restrictions; fallback already updated in memory
+      }
+    }
+
+    // =============================================
+    // Calendar Configuration & Verified 2570 (2027) Data
+    // =============================================
+    const MAX_ANNUAL_LEAVE = 10;
+    const STORAGE_KEY = "precise_2570_annual_leaves";
+    const THEME_KEY = "precise_2570_theme";
+    const WEEK_LABELS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+
+    // startDay: 0 = Sunday, 1 = Monday, ..., 5 = Friday, 6 = Saturday
     const monthsData = [
       {
-        name: "มกราคม | JAN", days: 31, startDay: 5, // Fri
+        name: "มกราคม | JAN", shortName: "ม.ค.", days: 31, startDay: 5,
         holidays: { 1: "วันขึ้นปีใหม่" },
         paydays: [13, 27],
         specials: {}
       },
       {
-        name: "กุมภาพันธ์ | FEB", days: 28, startDay: 1, // Mon
+        name: "กุมภาพันธ์ | FEB", shortName: "ก.พ.", days: 28, startDay: 1,
         holidays: { 22: "ชดเชยวันมาฆบูชา (ตรงกับวันอาทิตย์ 21 ก.พ.)" },
         paydays: [12, 25],
         specials: {}
       },
       {
-        name: "มีนาคม | MAR", days: 31, startDay: 1, // Mon
+        name: "มีนาคม | MAR", shortName: "มี.ค.", days: 31, startDay: 1,
         holidays: {},
         paydays: [12, 29],
         specials: {}
       },
       {
-        name: "เมษายน | APR", days: 30, startDay: 4, // Thu
+        name: "เมษายน | APR", shortName: "เม.ย.", days: 30, startDay: 4,
         holidays: { 6: "วันจักรี", 13: "วันสงกรานต์", 14: "วันสงกรานต์", 15: "วันสงกรานต์" },
         paydays: [9, 28],
         specials: {}
       },
       {
-        name: "พฤษภาคม | MAY", days: 31, startDay: 6, // Sat
+        name: "พฤษภาคม | MAY", shortName: "พ.ค.", days: 31, startDay: 6,
         holidays: { 3: "ชดเชยวันแรงงานแห่งชาติ", 4: "วันฉัตรมงคล", 20: "วันวิสาขบูชา" },
         paydays: [13, 27],
         specials: {}
       },
       {
-        name: "มิถุนายน | JUN", days: 30, startDay: 2, // Tue
+        name: "มิถุนายน | JUN", shortName: "มิ.ย.", days: 30, startDay: 2,
         holidays: { 3: "วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดาฯ พระบรมราชินี" },
         paydays: [11, 28],
         specials: {}
       },
       {
-        name: "กรกฎาคม | JUL", days: 31, startDay: 4, // Thu
+        name: "กรกฎาคม | JUL", shortName: "ก.ค.", days: 31, startDay: 4,
         holidays: { 19: "ชดเชยวันอาสาฬหบูชา", 28: "วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว" },
         paydays: [13, 27],
         specials: {}
       },
       {
-        name: "สิงหาคม | AUG", days: 31, startDay: 0, // Sun
+        name: "สิงหาคม | AUG", shortName: "ส.ค.", days: 31, startDay: 0,
         holidays: { 12: "วันเฉลิมฯ สมเด็จพระบรมราชชนนีพันปีหลวง และวันแม่แห่งชาติ" },
         paydays: [13, 27],
         specials: {}
       },
       {
-        name: "กันยายน | SEP", days: 30, startDay: 3, // Wed
+        name: "กันยายน | SEP", shortName: "ก.ย.", days: 30, startDay: 3,
         holidays: {},
         paydays: [13, 28],
         specials: {}
       },
       {
-        name: "ตุลาคม | OCT", days: 31, startDay: 5, // Fri
+        name: "ตุลาคม | OCT", shortName: "ต.ค.", days: 31, startDay: 5,
         holidays: { 13: "วันคล้ายวันสวรรคต ร.9 (วันนวมินทรมหาราช)", 25: "ชดเชยวันปิยมหาราช" },
         paydays: [12, 27],
-        specials: { 1: "วันหยุดชดเชยพิเศษ" }
+        specials: { 1: "วันพรีไซซเดย์ (Precise Day)" }
       },
       {
-        name: "พฤศจิกายน | NOV", days: 30, startDay: 1, // Mon
+        name: "พฤศจิกายน | NOV", shortName: "พ.ย.", days: 30, startDay: 1,
         holidays: {},
         paydays: [12, 26],
         specials: {}
       },
       {
-        name: "ธันวาคม | DEC", days: 31, startDay: 3, // Wed
+        name: "ธันวาคม | DEC", shortName: "ธ.ค.", days: 31, startDay: 3,
         holidays: { 6: "ชดเชยวันพ่อแห่งชาติ / วันชาติ", 31: "วันสิ้นปี" },
         paydays: [13, 30],
         specials: {}
       }
     ];
 
-    const STORAGE_KEY = "precise_2570_annual_leaves";
-    let selectedLeaves = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-    function saveLeaves() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedLeaves));
+    // Load saved annual leave dates safely
+    function loadLeaves() {
+      try {
+        const raw = safeGetItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
     }
 
+    let selectedLeaves = loadLeaves();
+
+    function saveLeaves() {
+      try {
+        safeSetItem(STORAGE_KEY, JSON.stringify(selectedLeaves));
+      } catch (err) {
+        // Ignore serialization errors gracefully
+      }
+    }
+
+    // =============================================
+    // Theme Management (Light / Dark)
+    // =============================================
+    function applyTheme(theme) {
+      const normalized = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", normalized);
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.textContent = normalized === "dark" ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      }
+      safeSetItem(THEME_KEY, normalized);
+    }
+
+    function initTheme() {
+      const saved = safeGetItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+        return;
+      }
+      try {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(prefersDark ? "dark" : "light");
+      } catch (err) {
+        applyTheme("light");
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    // =============================================
+    // UI Feedback & Leave Actions
+    // =============================================
     function showToast(msg) {
       const toast = document.getElementById("toast");
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("errorNotice");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
     }
 
     function toggleLeave(monthIdx, day) {
@@ -564,95 +927,206 @@
       renderCalendar();
     }
 
+    function handleDayKeydown(event, monthIdx, day) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleLeave(monthIdx, day);
+      }
+    }
+
     function clearLeaves() {
+      if (selectedLeaves.length === 0) {
+        showToast("ยังไม่มีวันลาพักร้อนที่เลือกไว้ครับ");
+        return;
+      }
       selectedLeaves = [];
       saveLeaves();
       renderCalendar();
-      showToast(`ล้างรายการวันลาแล้ว คืนสิทธิ์วันหยุดพักผ่อนประจำปีครบ ${MAX_ANNUAL_LEAVE} วัน`);
+      showToast(`ล้างรายการวันลาแล้ว คืนสิทธิ์ครบ ${MAX_ANNUAL_LEAVE} วัน`);
     }
 
-    function renderCalendar() {
-      const grid = document.getElementById("calendarGrid");
-      grid.innerHTML = "";
-      const used = selectedLeaves.length;
-      const remain = Math.max(0, MAX_ANNUAL_LEAVE - used);
-      document.getElementById("leaveCount").textContent = used;
-      document.getElementById("leaveRemain").textContent = remain;
-      const remainWrap = document.getElementById("leaveRemainWrap");
-      if (remain === 0) {
-        remainWrap.classList.add("empty");
-      } else {
-        remainWrap.classList.remove("empty");
+    // Copy summary text using execCommand for iframe compatibility
+    function copyLeaveSummary() {
+      if (selectedLeaves.length === 0) {
+        showToast("ยังไม่ได้เลือกวันลาพักร้อนสำหรับคัดลอกครับ");
+        return;
       }
 
-      const weekLabels = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+      const byMonth = {};
+      selectedLeaves.forEach(key => {
+        const parts = key.split("-");
+        const mIdx = Number(parts[0]);
+        const d = Number(parts[1]);
+        if (!Number.isNaN(mIdx) && !Number.isNaN(d) && monthsData[mIdx]) {
+          if (!byMonth[mIdx]) byMonth[mIdx] = [];
+          byMonth[mIdx].push(d);
+        }
+      });
+
+      const lines = [`สรุปวันหยุดพักผ่อนประจำปี 2570 (ใช้ไป ${selectedLeaves.length}/${MAX_ANNUAL_LEAVE} วัน | คงเหลือ ${Math.max(0, MAX_ANNUAL_LEAVE - selectedLeaves.length)} วัน)`];
+      Object.keys(byMonth)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .forEach(mIdx => {
+          const daysSorted = byMonth[mIdx].sort((a, b) => a - b);
+          lines.push(`- ${monthsData[mIdx].shortName}: วันที่ ${daysSorted.join(", ")}`);
+        });
+
+      const text = lines.join("\n");
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        const ok = document.execCommand("copy");
+        showToast(ok ? "คัดลอกสรุปวันลาพักร้อนแล้วครับ" : "ไม่สามารถคัดลอกข้อความได้");
+      } catch (err) {
+        showToast("ไม่สามารถคัดลอกข้อความได้ในเบราว์เซอร์นี้");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // =============================================
+    // Render All 12 Months
+    // =============================================
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      if (!grid) return;
+
+      grid.innerHTML = "";
+
+      const used = selectedLeaves.length;
+      const remain = Math.max(0, MAX_ANNUAL_LEAVE - used);
+      const countEl = document.getElementById("leaveCount");
+      const remainEl = document.getElementById("leaveRemain");
+      const remainWrap = document.getElementById("leaveRemainWrap");
+
+      if (countEl) countEl.textContent = used;
+      if (remainEl) remainEl.textContent = remain;
+      if (remainWrap) remainWrap.classList.toggle("empty", remain === 0);
 
       monthsData.forEach((m, mIdx) => {
         const card = document.createElement("div");
         card.className = "month-card";
 
-        let html = `<div class="month-header">${m.name}</div>`;
-        html += `<div class="weekdays">`;
-        weekLabels.forEach((w, i) => {
-          const cls = i === 0 ? "sun" : (i === 6 ? "sat" : "");
-          html += `<div class="${cls}">${w}</div>`;
-        });
-        html += `</div><div class="days">`;
+        const monthLeaves = [];
+        let daysHtml = "";
 
+        // Empty cells before the 1st of the month
         for (let i = 0; i < m.startDay; i++) {
-          html += `<div class="day empty"></div>`;
+          daysHtml += `<div class="day empty" aria-hidden="true"></div>`;
         }
 
-        const monthLeaves = [];
-
+        // Day cells 1..days
         for (let d = 1; d <= m.days; d++) {
           const dow = (m.startDay + d - 1) % 7;
           const classes = ["day"];
+          const tooltips = [`${d} ${m.shortName} 2570`];
+
           if (dow === 0) classes.push("sun");
           if (dow === 6) classes.push("sat");
-          if (m.specials[d]) classes.push("special");
-          else if (m.holidays[d]) classes.push("holiday");
-          else if (m.paydays.includes(d)) classes.push("payday");
+
+          if (m.specials[d]) {
+            classes.push("special");
+            tooltips.push(m.specials[d]);
+          } else if (m.holidays[d]) {
+            classes.push("holiday");
+            tooltips.push(m.holidays[d]);
+          } else if (m.paydays.includes(d)) {
+            classes.push("payday");
+            tooltips.push("วันจ่ายค่าจ้าง");
+          }
+
+          if (m.paydays.includes(d) && (m.specials[d] || m.holidays[d])) {
+            tooltips.push("วันจ่ายค่าจ้าง");
+          }
 
           const key = `${mIdx}-${d}`;
           if (selectedLeaves.includes(key)) {
             classes.push("annual-leave");
             monthLeaves.push(d);
+            tooltips.push("ลาพักร้อน (คลิกเพื่อยกเลิก)");
           }
 
-          html += `<div class="${classes.join(" ")}" onclick="toggleLeave(${mIdx}, ${d})">${d}</div>`;
+          const titleAttr = tooltips.join(" • ").replace(/"/g, "&quot;");
+          daysHtml += `<div class="${classes.join(" ")}" role="button" tabindex="0" title="${titleAttr}" aria-label="${titleAttr}" onclick="toggleLeave(${mIdx}, ${d})" onkeydown="handleDayKeydown(event, ${mIdx}, ${d})">${d}</div>`;
         }
 
-        html += `</div><div class="holiday-details">`;
+        // Weekday labels row
+        const weekdaysHtml = WEEK_LABELS
+          .map((label, i) => `<div class="${i === 0 ? "sun" : (i === 6 ? "sat" : "")}">${label}</div>`)
+          .join("");
 
-        // Group consecutive Songkran days cleanly or list details
-        const specialKeys = Object.keys(m.specials);
-        specialKeys.forEach(d => {
-          html += `<div class="holiday-item"><b>${d}</b> ${m.specials[d]}</div>`;
+        // Holiday & detail lines
+        let detailsHtml = "";
+
+        Object.entries(m.specials).forEach(([d, desc]) => {
+          detailsHtml += `<div class="holiday-item special-note"><b>${d}</b> ${desc}</div>`;
         });
 
-        const holidayEntries = Object.entries(m.holidays);
         if (mIdx === 3) {
-          html += `<div class="holiday-item"><b>6</b> วันจักรี</div>`;
-          html += `<div class="holiday-item"><b>13-15</b> วันสงกรานต์ (3 วัน)</div>`;
+          // Group Songkran 13-15 cleanly for compact A4 readability
+          detailsHtml += `<div class="holiday-item"><b>6</b> วันจักรี</div>`;
+          detailsHtml += `<div class="holiday-item"><b>13-15</b> วันสงกรานต์ (3 วัน)</div>`;
         } else {
-          holidayEntries.forEach(([d, desc]) => {
-            html += `<div class="holiday-item"><b>${d}</b> ${desc}</div>`;
+          Object.entries(m.holidays).forEach(([d, desc]) => {
+            detailsHtml += `<div class="holiday-item"><b>${d}</b> ${desc}</div>`;
           });
+        }
+
+        if (!detailsHtml) {
+          detailsHtml = `<div class="holiday-item no-holiday">ไม่มีวันหยุดตามประเพณี</div>`;
+        }
+
+        if (m.paydays.length > 0) {
+          detailsHtml += `<div class="holiday-item payday-note">● จ่ายค่าจ้าง: ${m.paydays.join(", ")}</div>`;
         }
 
         if (monthLeaves.length > 0) {
           monthLeaves.sort((a, b) => a - b);
-          html += `<div class="holiday-item leave-note">★ ลาพักร้อน: ${monthLeaves.join(", ")}</div>`;
+          detailsHtml += `<div class="holiday-item leave-note">★ ลาพักร้อน: ${monthLeaves.join(", ")}</div>`;
         }
 
-        html += `</div>`;
-        card.innerHTML = html;
+        const badgeHtml = monthLeaves.length > 0
+          ? `<span class="month-badge">ลา ${monthLeaves.length}</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="month-header">
+            <span>${m.name}</span>
+            ${badgeHtml}
+          </div>
+          <div class="weekdays">${weekdaysHtml}</div>
+          <div class="days">${daysHtml}</div>
+          <div class="holiday-details">${detailsHtml}</div>
+        `;
+
         grid.appendChild(card);
       });
     }
 
-    renderCalendar();
+    // =============================================
+    // Safe Initialization
+    // =============================================
+    function initApp() {
+      try {
+        initTheme();
+        renderCalendar();
+      } catch (err) {
+        showError("เกิดข้อผิดพลาดในการโหลดข้อมูลปฏิทิน: " + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
